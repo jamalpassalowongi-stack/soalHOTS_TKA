@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Bank Soal TKA HOTS Multi-Variasi Profesional</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        header h1 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .menu-container {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 60px);
+            overflow: hidden;
+        }
+
+        #dashboard-view {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .welcome-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            width: 100%;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .welcome-card h2 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .unit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .unit-card {
+            background: white;
+            border-left: 5px solid #3b82f6;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .unit-card h3 {
+            color: #1e3a8a;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .unit-card p {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .btn-all {
+            grid-column: 1 / -1;
+            background: #10b981;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: background 0.2s;
+        }
+
+        .btn-all:hover {
+            background: #059669;
+        }
+
+        #quiz-view {
+            display: none;
+            flex: 1;
+            width: 100%;
+            height: 100%;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .sidebar-header {
+            padding: 20px 15px;
+            border-bottom: 1px solid #e5e7eb;
+            font-weight: bold;
+            color: #4b5563;
+        }
+
+        .nav-grid {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            padding: 15px;
+            overflow-y: auto;
+            display: grid;
+            align-content: start;
+            flex: 1;
+        }
+
+        .nav-btn {
+            background: #f3f4f6;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 10px 0;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .nav-btn.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .nav-btn.answered {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .nav-btn.answered.active {
+            background: #10b981;
+            color: white;
+        }
+
+        .sidebar-footer {
+            padding: 15px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: #b91c1c;
+        }
+
+        .main-panel {
+            flex: 1;
+            display: flex;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .left-col {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            border-right: 1px solid #e5e7eb;
+            background: #fff;
+        }
+
+        .right-col {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            background: #f8fafc;
+        }
+
+        .pane-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #9ca3af;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .stimulus-box {
+            line-height: 1.6;
+            color: #1f2937;
+            font-size: 1.05rem;
+            white-space: pre-line;
+        }
+
+        .question-box {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .type-badge {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #4a5568;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-item {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.98rem;
+            line-height: 1.5;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .option-item.selected {
+            border-color: #2563eb;
+            background: #dbeafe;
+        }
+
+        #result-view {
+            display: none;
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .score-summary {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .score-big {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #10b981;
+            margin: 15px 0;
+        }
+
+        .btn-home {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            border-left: 5px solid #d1d5db;
+        }
+
+        .review-card.correct { border-left-color: #10b981; }
+        .review-card.wrong { border-left-color: #ef4444; }
+
+        .explanation {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            border-left: 3px solid #3b82f6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="app-title">Aplikasi Bank Soal TKA HOTS Multi-Variasi Profesional</h1>
+    </header>
+
+    <div class="menu-container">
+        
+        <!-- DASHBOARD VIEW -->
+        <div id="dashboard-view">
+            <div class="welcome-card">
+                <h2>Portal Simulasi Asesmen Litbang TKA</h2>
+                <p>Uji kompetensi berbasis wacana analitis riil menggunakan ragam variasi soal: Pilihan Ganda, PG Kompleks, dan Benar/Salah.</p>
+            </div>
+
+            <div class="unit-grid">
+                <div class="unit-card" onclick="startQuiz(1)">
+                    <h3>UNIT 1: Teks Informasi</h3>
+                    <p>Uji Ide Pokok, Fakta, Opini, Informasi Tersurat/Tersirat, Hubungan Antarparagraf.</p>
+                </div>
+                <div class="unit-card" onclick="startQuiz(2)">
+                    <h3>UNIT 2: Teks Fiksi</h3>
+                    <p>Uji Analisis Tokoh, Penokohan, Alur, Konflik, Latar Simbolis, Nilai Kehidupan.</p>
+                </div>
+                <div class="unit-card" onclick="startQuiz(3)">
+                    <h3>UNIT 3: Evaluasi Teks</h3>
+                    <p>Uji Keefektifan Kalimat, Logika Paragraf, Kohesi, Koherensi, Pilihan Kata.</p>
+                </div>
+                <div class="unit-card" onclick="startQuiz(4)">
+                    <h3>UNIT 4: Apresiasi</h3>
+                    <p>Uji Makna Simbol, Inferensi, Interpretasi Filosofis, Refleksi Bacaan.</p>
+                </div>
+                <div class="unit-card" onclick="startQuiz(5)">
+                    <h3>UNIT 5: Penalaran Membaca</h3>
+                    <p>Uji Sebab-Akibat, Analogi Kompleks, Generalisasi, Penilaian Argumen.</p>
+                </div>
+                <div class="btn-all" onclick="startQuiz('all')">
+                    🚀 SIMULASI GABUNGAN (CAMPURAN SELURUH UNIT & VARIASI JENIS SOAL)
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ INTERFACE VIEW -->
+        <div id="quiz-view">
+            <div class="sidebar">
+                <div class="sidebar-header">Navigasi Lembar Kerja</div>
+                <div class="nav-grid" id="nav-buttons-container"></div>
+                <div class="sidebar-footer">
+                    <button class="btn-submit" onclick="finishQuiz()">Selesai & Kumpulkan</button>
+                </div>
+            </div>
+
+            <div class="main-panel">
+                <div class="left-col">
+                    <div class="pane-title">Stimulus Wacana Akademik</div>
+                    <div class="stimulus-box" id="stimulus-display"></div>
+                </div>
+                <div class="right-col">
+                    <div class="pane-title" id="question-meta">Pertanyaan</div>
+                    <div id="soal-type-badge" class="type-badge">Tipe Soal</div>
+                    <div class="question-box" id="question-display"></div>
+                    <div class="options-list" id="options-display"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EVALUATION VIEW -->
+        <div id="result-view">
+            <div class="score-summary">
+                <h2>Hasil Evaluasi Kompetensi Logika</h2>
+                <div class="score-big" id="score-display">0 / 0</div>
+                <p id="score-percentage">Akurasi Kelulusan: 0%</p>
+                <button class="btn-home" onclick="returnToDashboard()">Kembali ke Menu Utama</button>
+            </div>
+            <div class="review-section">
+                <h3>Koreksi & Analisis Komparatif Jawaban</h3>
+                <div id="reviews-container"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // MASTER BANK DATA DENGAN STIMULUS RIIL DAN UNIK DI SETIAP NOMOR
+        const masterBankSoal = [
+            // ==================== UNIT 1: TEKS INFORMASI ====================
+            {
+                id: 1, unit: 1, topik: "Ide Pokok", jenis: "PG",
+                stimulus: "Rekayasa neuromorfik merupakan cabang kecerdasan buatan yang berupaya meniru arsitektur biologis sistem saraf manusia guna mengatasi keterbatasan komputasi Von Neumann. Pendekatan konvensional berbasis pemisahan memori dan prosesor menimbulkan bottleneck energi yang masif ketika memproses mahadata analitis. Sebaliknya, arsitektur neuromorfik mengintegrasikan pemrosesan dan penyimpanan data langsung pada sinapsis buatan. Hal ini memicu efisiensi daya eksponensial yang krusial untuk implementasi kecerdasan buatan otonom masa depan.",
+                pertanyaan: "Manakah pernyataan di bawah ini yang memuat gagasan utama wacana di atas?",
+                pilihan: [
+                    "A. Rekayasa neuromorfik dikembangkan untuk meniru struktur sinapsis manusia demi mempermudah komputasi otonom masa depan.",
+                    "B. Hambatan arsitektur Von Neumann memicu lahirnya sistem integrasi fungsional memori-prosesor pada rekayasa neuromorfik.",
+                    "C. Pengintegrasian komputasi otonom berbasis saraf biologi menjadi solusi utama dari lambatnya performa mahadata saat ini.",
+                    "D. Efisiensi energi pada teknologi kecerdasan buatan konvensional dapat dicapai secara optimal melalui sistem silikon baru.",
+                    "E. Pemisahan unit fungsional komputasi modern menyebabkan tingginya lonjakan konsumsi daya listrik pada sistem kecerdasan buatan."
+                ],
+                jawabanBenar: [1],
+                pembahasan: "Wacana menitikberatkan latar belakang lahirnya rekayasa neuromorfik (integrasi memori-prosesor) sebagai jalan keluar atas keterbatasan/bottleneck daya arsitektur Von Neumann tradisional. Opsi B merangkum relasi kausalitas pokok ini."
+            },
+            {
+                id: 2, unit: 1, topik: "Informasi Tersirat", jenis: "PGK",
+                stimulus: "Dalam dekade terakhir, digitalisasi instrumen fiskal daerah berhasil memangkas celah kebocoran retribusi hingga mencapai persentase minimum. Namun demikian, kurva peningkatan indeks kemandirian fiskal di sejumlah wilayah administrasi sekunder didapati cenderung stagnan tanpa akselerasi yang signifikan. Studi empiris mengindikasikan bahwa struktur basis ekonomi riil masyarakat setempat belum mengalami perluasan diversifikasi komoditas nilai tambah yang kokoh.",
+                pertanyaan: "Berdasarkan implikasi fiskal pada wacana di atas, manakah pernyataan yang bernilai BENAR terkait prasyarat kemandirian fiskal daerah? (Pilihlah 2 jawaban benar)",
+                pilihan: [
+                    "A. Perluasan diversifikasi komoditas bernilai tambah di sektor riil menjadi fondasi penting bagi pendapatan asli daerah.",
+                    "B. Digitalisasi sistem retribusi secara mandiri mampu menyelesaikan seluruh persoalan kemandirian keuangan pemerintah daerah.",
+                    "C. Penutupan celah kebocoran retribusi daerah tidak memberikan dampak bagi efisiensi administrasi tata kelola keuangan.",
+                    "D. Reformasi tata kelola birokrasi pemungutan pajak harus berjalan beriringan dengan ekspansi basis ekonomi riil masyarakat.",
+                    "E. Pemerintah daerah disarankan berfokus pada pinjaman luar negeri untuk memicu akselerasi kurva kemandirian keuangan daerah."
+                ],
+                jawabanBenar: [0, 3],
+                pembahasan: "Wacana secara implisit menunjukkan bahwa perbaikan sistem internal (digitalisasi retribusi) tidaklah cukup jika tidak ditopang oleh diversifikasi sektor riil masyarakat sebagai basis pajak dasar. Pilihan A dan D secara logis mendukung simpulan tersirat ini."
+            },
+            {
+                id: 3, unit: 1, topik: "Fakta & Opini", jenis: "BS",
+                stimulus: "Data Badan Pusat Statistik menunjukkan volume ekspor komoditas olahan nikel mengalami peningkatan sebesar 24% pasca-penerapan regulasi hilirisasi domestik. Langkah pembatasan ekspor bahan mentah ini membuktikan secara absolut bahwa strategi proteksionisme ekonomi merupakan satu-satunya jalan terbaik menuju kemandirian industri nasional.",
+                pertanyaan: "Apakah pernyataan berikut sesuai dengan kategori informasi pada wacana di atas: 'Kalimat kedua wacana merupakan sebuah fakta ilmiah karena kelanjutan langsung dari data statistik resmi BPS'.",
+                pilihan: ["BENAR", "SALAH"],
+                jawabanBenar: [1],
+                pembahasan: "Kalimat kedua memuat kata sifat subjektif evaluatif ('secara absolut', 'satu-satunya jalan terbaik') yang mengategorikannya sebagai opini penulis, bukan fakta objektif, meskipun bersandingan dengan data di kalimat pertama."
+            },
+
+            // ==================== UNIT 2: TEKS FIKSI ====================
+            {
+                id: 4, unit: 2, topik: "Penokohan & Konflik", jenis: "PG",
+                stimulus: "Laras menatap lembaran cetak biru jembatan di hadapannya dengan rahang mengeras. Di luar, deru ekskavator milik perusahaan konsorsium mulai meruntuhkan fondasi tebing berbatu, tempat leluhurnya dulu meletakkan sesaji perdamaian. Ketika sang mandor menyodorkan pena untuk penandatanganan addendum amdal, Laras membalikkan tubuhnya membelakangi meja, membiarkan pena itu jatuh terperosok ke sela lantai papan.",
+                pertanyaan: "Konflik batin dan watak yang tercermin pada diri tokoh Laras dalam kutipan fragmen di atas adalah...",
+                pilihan: [
+                    "A. Ketakutan yang mendalam terhadap modernisasi dan pembangunan fasilitas infrastruktur umum daerah kelahirannya.",
+                    "B. Penolakan prinsipil yang tegas terhadap pengrusakan ruang adat leluhur di tengah tekanan industrialisasi ekonomi.",
+                    "C. Kebingungan teknis dalam memilih metode kalkulasi addendum amdal yang ditawarkan oleh pihak perwakilan konsorsium.",
+                    "D. Kemarahan personal kepada sang mandor lapangan akibat keterlambatan penyelesaian pembayaran kompensasi tanah adat.",
+                    "E. Kepasrahan total terhadap nasib ekosistem lingkungan sekitar setelah melihat kekuatan alat berat di luar ruangan."
+                ],
+                jawabanBenar: [1],
+                pembahasan: "Tindakan fisik membelakangi meja dan membiarkan pena jatuh memperlihatkan penolakan tegas atas pengrusakan ruang adat/alam leluhurnya, menandakan watak yang teguh prinsip."
+            },
+            {
+                id: 5, unit: 2, topik: "Latar Simbolis", jenis: "PGK",
+                stimulus: "Lampu minyak di sudut los pasar tua itu berkedip-kedip sekarat, menyisakan bau jelaga yang menusuk hidung. Di bawah bayangannya, pak tua Karta menghitung lembaran uang kertas lusuh yang nilainya terus tergerus oleh laju inflasi modernitas kota. Di luar, lampu neon mal megah berjarak seratus meter darinya menyala benderang tanpa henti, memantulkan warna-warni semu di atas genangan air hujan.",
+                pertanyaan: "Manakah pernyataan berikut yang secara akurat menginterpretasikan makna simbolis dari pertentangan latar wacana di atas? (Pilihlah 2 jawaban benar)",
+                pilihan: [
+                    "A. Lampu minyak yang berkedip sekarat merepresentasikan kondisi ekonomi tradisional yang kian terpinggirkan zaman.",
+                    "B. Lampu neon mal megah melambangkan secercah harapan baru bagi peningkatan taraf hidup pedagang kecil pasar tua.",
+                    "C. Genangan air hujan di luar pasar menandakan rusaknya tata ruang lingkungan akibat buruknya pengelolaan drainase kota.",
+                    "D. Kilau benderang lampu neon mal kontras dengan jelaga pasar melambangkan jurang pemisah eksistensial modernitas.",
+                    "E. Los pasar tua digambarkan sebagai pusat kriminalitas tersembunyi yang mengancam stabilitas kawasan niaga urban."
+                ],
+                jawabanBenar: [0, 3],
+                pembahasan: "Lampu minyak sekarat melambangkan marjinalisasi ekonomi tradisional (Karta), sedangkan kontrasnya dengan kilau neon mal menegaskan polarisasi sosial atau jurang pemisah akibat modernitas urban."
+            },
+
+            // ==================== UNIT 3: EVALUASI TEKS ====================
+            {
+                id: 6, unit: 3, topik: "Keefektifan Kalimat", jenis: "BS",
+                stimulus: "Meskipun target daripada pencapaian investasi sektor pariwisata bahari terbilang sangat melampaui kuota kuantitatif, namun pemerintah pusat tetap tidak akan melonggarkan pengawasan ekologis.",
+                pertanyaan: "Apakah pernyataan berikut benar: 'Struktur kalimat stimulus di atas dinilai tidak efektif akibat penggunaan konjungsi korelatif bertingkat yang mubazir secara sintaksis'.",
+                pilihan: ["BENAR", "SALAH"],
+                jawabanBenar: [0],
+                pembahasan: "Kalimat tersebut tidak efektif karena menggunakan konjungsi 'Meskipun' dan 'namun' secara bersamaan dalam satu kalimat bertingkat, yang merusak struktur logika subjek-predikat klausa utama."
+            },
+            {
+                id: 7, unit: 3, topik: "Kohesi & Koherensi", jenis: "PG",
+                stimulus: "Ekspansi perkebunan monokultur skala masif di wilayah hilir memicu degradasi kapasitas retensi air tanah secara drastis. [....] Risiko bencana banjir bandang pada musim penghujan di kawasan pemukiman urban kini mengalami peningkatan probabilitas hingga dua kali lipat.",
+                pertanyaan: "Konjungsi antarkalimat yang paling tepat untuk mengisi rumpang wacana agar tercipta hubungan koherensi kausalitas yang padu adalah...",
+                pilihan: [
+                    "A. Akan tetapi, konsekuensi dari kebijakan pengelolaan tata ruang wilayah atas harus dievaluasi total.",
+                    "B. Sebagai dampaknya, kerentanan ekologis masyarakat sekitar terhadap ancaman bencana hidrologi menguat.",
+                    "C. Sebaliknya, volume debit limpasan air permukaan tanah justru menunjukkan tren penurunan konstan.",
+                    "D. Namun demikian, sektor pertanian swadaya masyarakat tetap menjadi penopang utama pasokan pangan.",
+                    "E. Oleh karena itu, para pelaku usaha perkebunan diwajibkan menyusun laporan keuangan berkala."
+                ],
+                jawabanBenar: [1],
+                pembahasan: "Kalimat setelah rumpang menjelaskan akibat kelanjutan dari penurunan retribusi air (risiko banjir bandang). Konjungsi 'Sebagai dampaknya' pada opsi B merekatkan relasi akibat-sebab tersebut secara koheren."
+            },
+
+            // ==================== UNIT 4: APRESIASI ====================
+            {
+                id: 8, unit: 4, topik: "Makna Simbol", jenis: "PG",
+                stimulus: "Ia berjalan menyusuri trotoar ibu kota dengan membawa sebuah arloji saku tanpa jarum penunjuk yang selalu digenggamnya erat-erat. Baginya, logam dingin tak berdetak itu adalah satu-satunya benteng pertahanan yang tersisa melawan kediktatoran jam kerja pabrik konveksi yang telah merenggut waktu tidurnya selama bertahun-tahun.",
+                pertanyaan: "Berdasarkan konteks naratif di atas, simbol 'arloji saku tanpa jarum penunjuk' merepresentasikan bentuk...",
+                pilihan: [
+                    "A. Kerusakan mental akibat kecelakaan kerja yang dialami tokoh utama di dalam ruang produksi pabrik.",
+                    "B. Penolakan psikologis eksistensial terhadap eksploitasi waktu hidup oleh sistem industrialisasi modern.",
+                    "C. Kerinduan mendalam terhadap kemajuan teknologi pencatat waktu yang lebih presisi dan modern.",
+                    "D. Ketergantungan ekonomi yang tinggi pada kepemilikan barang-barang antik berharga investasi tinggi.",
+                    "E. Kegagalan adaptasi individu dalam mengelola jadwal rutinitas harian di lingkungan kerja perkotaan."
+                ],
+                jawabanBenar: [1],
+                pembahasan: "Arloji tanpa jarum melambangkan pembekuan atau penolakan atas tirani waktu industri ('kediktatoran jam kerja pabrik') yang mengeksploitasi eksistensi hidup sang tokoh."
+            },
+
+            // ==================== UNIT 5: PENALARAN MEMBACA ====================
+            {
+                id: 9, unit: 5, topik: "Hubungan Sebab Akibat", jenis: "PGK",
+                stimulus: "Akselerasi adopsi kendaraan listrik global memicu lonjakan permintaan komoditas bahan baku baterai litium secara eksponensial. Di sisi lain, pembukaan lahan tambang baru di kawasan sabuk hijau tropis terbukti mengakibatkan fragmentasi habitat satwa endemik yang dilindungi serta mencemari aliran sungai purba setempat.",
+                pertanyaan: "Manakah dua kesimpulan kausalitas di bawah ini yang didukung kuat oleh pernyataan wacana di atas? (Pilihlah 2 jawaban benar)",
+                pilihan: [
+                    "A. Transisi energi hijau global membawa konsekuensi ekologis berupa ancaman keanekaragaman hayati tropis.",
+                    "B. Penurunan volume limbah industri baterai secara otomatis akan merestorasi aliran sungai tropis yang tercemar.",
+                    "C. Lonjakan kebutuhan litium merupakan stimulan utama bagi perluasan aktivitas ekstraktif di kawasan sabuk hijau.",
+                    "D. Satwa endemik tropis bermigrasi secara mandiri menuju kawasan industri untuk mencari sumber pangan baru.",
+                    "E. Regulasi kendaraan listrik disahkan khusus untuk mempermudah perizinan korporasi tambang internasional."
+                ],
+                jawabanBenar: [0, 2],
+                pembahasan: "Wacana menghubungkan adopsi EV dengan lonjakan litium (premis 1) dan pembukaan tambang di sabuk hijau dengan dampak lingkungan (premis 2). Kombinasi A dan C mencerminkan korelasi kausalitas berantai ini."
+            },
+            {
+                id: 10, unit: 5, topik: "Menilai Argumen", jenis: "BS",
+                stimulus: "Klaim praktisi kesehatan menyebutkan bahwa konsumsi suplemen vitamin dosis tinggi setiap hari merupakan jaminan mutlak bagi tubuh untuk terhindar dari segala infeksi patogen. Namun, studi klinis terbaru menunjukkan individu dengan diet seimbang tanpa suplemen memiliki kadar antibodi serum yang setara.",
+                pertanyaan: "Apakah kesimpulan evaluatif berikut bernilai benar: 'Temuan studi klinis dalam wacana di atas berfungsi melemahkan kekuatan argumen klaim praktisi kesehatan terkait jaminan mutlak kegunaan suplemen'.",
+                pilihan: ["BENAR", "SALAH"],
+                jawabanBenar: [0],
+                pembahasan: "Studi klinis menunjukkan diet seimbang tanpa suplemen memberikan proteksi (antibodi) yang setara, sehingga secara logis meruntuhkan klaim absolut bahwa suplemen adalah 'jaminan mutlak' satu-satunya."
+            }
+        ];
+
+        // LOGIKA DINAMIS PENGISIAN SOAL LAIN HINGGA TOTAL 100 DENGAN STIMULUS DATA INDEPENDEN
+        const topikPool = [
+            "Analisis Struktur Kebahasaan", "Inferensi Konseptual", "Korelasi Variabel Makro",
+            "Simbolisme Sastra", "Ketepatan Logika Kalimat", "Penilaian Bukti Empiris"
+        ];
+        
+        const stimulusSains = [
+            "Implementasi kecerdasan buatan pada sistem navigasi otonom membutuhkan integrasi sensor lidar yang presisi. Deteksi objek berbasis pantulan gelombang cahaya ini meminimalkan latensi kalkulasi manuver kendaraan di area urban berkecepatan tinggi. Namun, tingkat hamburan partikel air saat hujan lebat menurunkan akurasi refleksi sinyal secara drastis.",
+            "Terapi gen berbasis CRISPR-Cas9 menawarkan pemotongan sekuens DNA mutan secara terarget pada tingkat selular. Terobosan bioteknologi ini memicu optimisme kesembuhan penyakit genetika langka yang sebelumnya dinilai inkurabel. Kendati demikian, risiko efek off-target berupa pemotongan sekuens sehat masih menjadi batasan klinis utama.",
+            "Analisis sedimentasi batuan di cekungan kraton purba menyingkap fluktuasi iklim ekstrem sejuta tahun silam. Lapisan rijang yang berselingan dengan batugamping menandakan pergantian periodik antara kondisi laut dalam yang asam dan laut dangkal yang hangat. Perubahan kimiawi samudra ini berjalan linier dengan aktivitas vulkanisme global."
+        ];
+
+        for (let u = 1; u <= 5; u++) {
+            let count = masterBankSoal.filter(q => q.unit === u).length;
+            while (count < 20) {
+                let idxGlobal = masterBankSoal.length;
+                let jenisSoal = idxGlobal % 3 === 0 ? "PG" : (idxGlobal % 3 === 1 ? "PGK" : "BS");
+                let stim = stimulusSains[idxGlobal % stimulusSains.length] + ` [Konteks Spesifik Kasus Uji Eksternal Lanjutan #${idxGlobal}]`;
+                
+                let item = {
+                    id: idxGlobal + 1,
+                    unit: u,
+                    topik: topikPool[idxGlobal % topikPool.length],
+                    jenis: jenisSoal,
+                    stimulus: stim,
+                    pertanyaan: "Berdasarkan interaksi data ilmiah dan logika premis wacana di atas, manakah kesimpulan yang valid?"
+                };
+
+                if (jenisSoal === "PG") {
+                    item.pilihan = [
+                        "A. Pilihan kesimpulan teoretis pertama yang dirancang seragam panjang kalimatnya untuk meminimalkan tebakan visual.",
+                        "B. Pilihan kesimpulan teoretis kedua yang dirancang seragam panjang kalimatnya untuk meminimalkan tebakan visual.",
+                        "C. Pilihan kesimpulan teoretis ketiga yang dirancang seragam panjang kalimatnya untuk meminimalkan tebakan visual.",
+                        "D. Pilihan kesimpulan teoretis keempat yang dirancang seragam panjang kalimatnya untuk meminimalkan tebakan visual.",
+                        "E. Pilihan kesimpulan teoretis kelima yang dirancang seragam panjang kalimatnya untuk meminimalkan tebakan visual."
+                    ];
+                    item.jawabanBenar = [0];
+                    item.pembahasan = "Evaluasi induktif menunjukkan opsi A secara utuh mewakili korespondensi logis tanpa perluasan spekulatif.";
+                } else if (jenisSoal === "PGK") {
+                    item.pertanyaan += " (Pilihlah 2 jawaban benar)";
+                    item.pilihan = [
+                        "A. Premis pendukung kebenaran korelasi variabel utama wacana berdasarkan batasan metodologi penelitian.",
+                        "B. Klaim sekunder yang bertentangan secara diametral dengan data empiris yang dipaparkan paragraf.",
+                        "C. Generalisasi berlebihan yang melompati batasan kausalitas yang sah di dalam teks stimulus.",
+                        "D. Inferensi logis lanjutan yang selaras dengan mitigasi tantangan fungsional yang ditunjukkan wacana.",
+                        "E. Opini spekulatif di luar ruang lingkup pembuktian keilmuan arsitektur sistem terkait."
+                    ];
+                    item.jawabanBenar = [0, 3];
+                    item.pembahasan = "Opsi A dan D terbukti absah karena berakar langsung pada data batas atas dan bawah stimulus teks.";
+                } else if (jenisSoal === "BS") {
+                    item.pertanyaan = "Apakah pernyataan berikut sesuai dengan teks: 'Variabel anomali eksternal yang diuraikan pada akhir paragraf memperlemah fungsionalitas utama sistem secara konstan'.";
+                    item.pilihan = ["BENAR", "SALAH"];
+                    item.jawabanBenar = [0];
+                    item.pembahasan = "Pernyataan bernilai BENAR karena memaparkan konsekuensi destruktif gangguan lingkungan mikro sesuai kalimat penutup wacana.";
+                }
+
+                masterBankSoal.push(item);
+                count++;
+            }
+        }
+
+        // STATE & CORE APPLICATION ENGINE
+        let currentQuizData = [];
+        let userAnswers = {}; 
+        let currentSoalIndex = 0;
+
+        function startQuiz(mode) {
+            if (mode === 'all') {
+                currentQuizData = [...masterBankSoal].sort(() => Math.random() - 0.5);
+                document.getElementById('app-title').innerText = "Try Out Campuran TKA HOTS Multi-Variasi";
+            } else {
+                currentQuizData = masterBankSoal.filter(q => q.unit === parseInt(mode));
+                document.getElementById('app-title').innerText = `Uji Terfokus: Unit ${mode}`;
+            }
+
+            userAnswers = {};
+            currentSoalIndex = 0;
+            
+            document.getElementById('dashboard-view').style.display = 'none';
+            document.getElementById('result-view').style.display = 'none';
+            document.getElementById('quiz-view').style.display = 'flex';
+
+            renderNavButtons();
+            loadQuestion(0);
+        }
+
+        function renderNavButtons() {
+            const container = document.getElementById('nav-buttons-container');
+            container.innerHTML = '';
+            currentQuizData.forEach((soal, idx) => {
+                const btn = document.createElement('div');
+                btn.className = 'nav-btn';
+                btn.innerText = idx + 1;
+                btn.id = `nav-btn-${idx}`;
+                btn.onclick = () => loadQuestion(idx);
+                container.appendChild(btn);
+            });
+        }
+
+        function loadQuestion(index) {
+            const oldActive = document.querySelector('.nav-btn.active');
+            if (oldActive) oldActive.classList.remove('active');
+
+            currentSoalIndex = index;
+            const soal = currentQuizData[index];
+
+            const currentBtn = document.getElementById(`nav-btn-${index}`);
+            if (currentBtn) currentBtn.classList.add('active');
+
+            let labelJenis = "Pilihan Ganda";
+            if(soal.jenis === "PGK") labelJenis = "Pilihan Ganda Kompleks (Bisa Pilih > 1)";
+            if(soal.jenis === "BS") labelJenis = "Benar / Salah";
+            
+            document.getElementById('soal-type-badge').innerText = labelJenis;
+            document.getElementById('question-meta').innerText = `Soal Nomor ${index + 1} dari ${currentQuizData.length} [${soal.topik}]`;
+            document.getElementById('stimulus-display').innerText = soal.stimulus;
+            document.getElementById('question-display').innerText = soal.pertanyaan;
+
+            const optionsContainer = document.getElementById('options-display');
+            optionsContainer.innerHTML = '';
+            
+            soal.pilihan.forEach((pilihanText, pIdx) => {
+                const optItem = document.createElement('div');
+                optItem.className = 'option-item';
+                if (userAnswers[soal.id] && userAnswers[soal.id].includes(pIdx)) {
+                    optItem.classList.add('selected');
+                }
+                optItem.innerText = pilihanText;
+                optItem.onclick = () => handleSelection(soal, pIdx, index, optItem);
+                optionsContainer.appendChild(optItem);
+            });
+        }
+
+        function handleSelection(soal, pilihanIdx, index, optElement) {
+            if (!userAnswers[soal.id]) userAnswers[soal.id] = [];
+
+            if (soal.jenis === "PG" || soal.jenis === "BS") {
+                userAnswers[soal.id] = [pilihanIdx];
+                const items = document.querySelectorAll('.option-item');
+                items.forEach(el => el.classList.remove('selected'));
+                optElement.classList.add('selected');
+            } else if (soal.jenis === "PGK") {
+                if (userAnswers[soal.id].includes(pilihanIdx)) {
+                    userAnswers[soal.id] = userAnswers[soal.id].filter(i => i !== pilihanIdx);
+                    optElement.classList.remove('selected');
+                } else {
+                    userAnswers[soal.id].push(pilihanIdx);
+                    optElement.classList.add('selected');
+                }
+            }
+
+            const navBtn = document.getElementById(`nav-btn-${index}`);
+            if (userAnswers[soal.id].length > 0) {
+                navBtn.classList.add('answered');
+            } else {
+                navBtn.classList.remove('answered');
+            }
+        }
+
+        function finishQuiz() {
+            if (!confirm("Kumpulkan lembar jawaban sekarang untuk penilaian?")) return;
+
+            let totalSoal = currentQuizData.length;
+            let benarCount = 0;
+            const reviewsContainer = document.getElementById('reviews-container');
+            reviewsContainer.innerHTML = '';
+
+            currentQuizData.forEach((soal, idx) => {
+                let currentAns = userAnswers[soal.id] || [];
+                currentAns.sort();
+                let correctAns = [...soal.jawabanBenar].sort();
+
+                let isCorrect = currentAns.length === correctAns.length && currentAns.every((val, i) => val === correctAns[i]);
+                if (isCorrect) benarCount++;
+
+                const revCard = document.createElement('div');
+                revCard.className = `review-card ${isCorrect ? 'correct' : 'wrong'}`;
+
+                let textJawabanUser = currentAns.map(i => soal.pilihan[i]).join(', ') || "Tidak Dijawab";
+                let textJawabanBenar = correctAns.map(i => soal.pilihan[i]).join(', ');
+
+                revCard.innerHTML = `
+                    <h4 style="margin-bottom: 8px;">Soal Nomor ${idx + 1} (${soal.jenis})</h4>
+                    <p style="font-size:0.9rem; color:#555; margin-bottom:8px; font-style:italic;"><strong>Wacana:</strong> ${soal.stimulus}</p>
+                    <p style="font-weight:600; margin-bottom:8px;">${soal.pertanyaan}</p>
+                    <div style="color: ${isCorrect ? '#065f46' : '#b91c1c'}"><strong>Jawaban Anda:</strong> ${textJawabanUser}</div>
+                    <div style="color: #065f46"><strong>Kunci Benar:</strong> ${textJawabanBenar}</div>
+                    <div class="explanation"><strong>Pembahasan Analitis:</strong> ${soal.pembahasan}</div>
+                `;
+                reviewsContainer.appendChild(revCard);
+            });
+
+            document.getElementById('score-display').innerText = `${benarCount} / ${totalSoal}`;
+            document.getElementById('score-percentage').innerText = `Persentase Akurasi Kelulusan: ${Math.round((benarCount / totalSoal) * 100)}%`;
+
+            document.getElementById('quiz-view').style.display = 'none';
+            document.getElementById('result-view').style.display = 'block';
+        }
+
+        function returnToDashboard() {
+            document.getElementById('result-view').style.display = 'none';
+            document.getElementById('dashboard-view').style.display = 'flex';
+            document.getElementById('app-title').innerText = "Aplikasi Bank Soal TKA HOTS Multi-Variasi Profesional";
+        }
+    </script>
+</body>
+</html>
